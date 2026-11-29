@@ -180,8 +180,8 @@ an error, and so is a `101` without a `webSocket`. The client gets a `500`.
 ### Lifetime and limits
 
 Each connection runs in its own worker context. Two clients do not share
-state: to broadcast to many clients (chat rooms, multiplayer games), you need
-the Durable Objects model, which is planned for a later release.
+state. To broadcast to many clients (chat rooms, multiplayer games), accept
+the sockets in a [Durable Object](/docs/bindings/durable-objects#websockets).
 
 The context stays alive while the socket is open. The 60 s
 [wall clock](/docs/limits#wall-clock-timeout) of the request stops at the
